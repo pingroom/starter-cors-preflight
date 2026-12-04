@@ -1,0 +1,33 @@
+{
+  "auditId": "catalog-edit-v1",
+  "title": "Catalog preflight evidence",
+  "context": "Identify the deployed response from the retained release record.",
+  "request": {
+    "reference": "DevTools export request 17; browser-derived unsafe names",
+    "origin": "https://console.example.test",
+    "method": "PATCH",
+    "credentials": "include",
+    "useCorsPreflight": false,
+    "unsafeHeaderNames": ["Authorization", "Content-Type"]
+  },
+  "profiles": [
+    {"id":"explicit","label":"Explicit origin","reference":"Release 42 gateway record","status":204,"headers":[
+      {"name":"Access-Control-Allow-Origin","value":"https://console.example.test"},
+      {"name":"Access-Control-Allow-Credentials","value":"true"},
+      {"name":"Access-Control-Allow-Methods","value":"GET, PATCH"},
+      {"name":"Access-Control-Allow-Headers","value":"authorization, content-type"}
+    ]},
+    {"id":"wildcard","label":"Wildcard origin","reference":"Release 41 gateway record","status":204,"headers":[
+      {"name":"Access-Control-Allow-Origin","value":"*"},
+      {"name":"Access-Control-Allow-Credentials","value":"true"},
+      {"name":"Access-Control-Allow-Methods","value":"*"},
+      {"name":"Access-Control-Allow-Headers","value":"*"}
+    ]},
+    {"id":"redirect","label":"Redirect response","reference":"Release 40 gateway record","status":302,"headers":[
+      {"name":"Access-Control-Allow-Origin","value":"https://console.example.test"},
+      {"name":"Access-Control-Allow-Credentials","value":"true"},
+      {"name":"Access-Control-Allow-Methods","value":"PATCH"},
+      {"name":"Access-Control-Allow-Headers","value":"authorization, content-type"}
+    ]}
+  ]
+}

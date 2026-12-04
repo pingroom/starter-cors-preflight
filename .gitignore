@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+/.pingroom/
+/.cors/
+/config.json
+/cors.json
+.DS_Store
